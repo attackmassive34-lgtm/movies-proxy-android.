@@ -1,7 +1,7 @@
 # Movies Proxy
 
 <p align="center">
-  <img src="docs/brand/movies-proxy-banner.svg" alt="Movies Proxy" width="100%">
+  <img src="docs/brand/movies-proxy-banner.svg" alt="Logo oficial do Movies Proxy" width="100%">
 </p>
 
 <p align="center">
@@ -18,6 +18,16 @@
 O **Movies Proxy** é uma versão personalizada e em desenvolvimento baseada no projeto de código aberto IPVIO Stream. A proposta é manter os recursos úteis do player original e adaptar a experiência visual e de navegação à identidade Movies Proxy, com interface escura, tons de vinho e vermelho e foco no uso em celulares.
 
 Esta adaptação está em andamento. Algumas telas e comportamentos ainda podem refletir a estrutura original e serão ajustados gradualmente. O README descreve os recursos presentes na base do projeto; isso não significa que toda a reformulação visual já esteja concluída.
+
+## Prévia da interface Movies Proxy
+
+As imagens abaixo são **mockups conceituais** criados para apresentar a direção visual da versão mobile: fundo escuro, detalhes vermelhos, navegação simples e foco em filmes e séries. Elas não são capturas de tela de uma versão já compilada do aplicativo.
+
+<p align="center">
+  <img src="docs/mockups/movies-proxy-mobile-preview.svg" alt="Quatro telas conceituais do Movies Proxy: início, filmes, séries e detalhes de um título" width="100%">
+</p>
+
+As telas finais serão substituídas por capturas reais conforme a interface for implementada e testada em um aparelho Android.
 
 ## Recursos da base do aplicativo
 
