@@ -29,8 +29,8 @@
 
     <application
         android:label="${appLabel}"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@drawable/movies_proxy_logo"
+        android:roundIcon="@drawable/movies_proxy_logo"
         android:banner="@drawable/banner"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
