@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Movies Proxy</title><desc id="desc">Identidade visual Movies Proxy em vermelho, branco e preto.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090507"/><stop offset=".55" stop-color="#17070d"/><stop offset="1" stop-color="#310914"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4568"/><stop offset="1" stop-color="#9f092e"/></linearGradient></defs>
+<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+<path d="M0 0h230L0 150zM1200 360H960l240-145z" fill="#8f0b2b" opacity=".32"/>
+<g transform="translate(510 48)"><path d="M18 0h164l-17 42H0z" fill="#eee"/><path d="M18 0h42L39 42H0zm82 0h42l-21 42H79zm82 0h0l-21 42h-42l21-42z" fill="#a80e36"/><path d="M0 48h182v126h-54V95l-37 35-37-35v79H0z" fill="url(#red)"/><path d="M78 101v42l38-21z" fill="#fff"/></g>
+<text x="600" y="286" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="800" letter-spacing="2" fill="#f5f1f2">MOVIES <tspan fill="#e31c4d">PROXY</tspan></text>
+</svg>
