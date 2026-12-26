@@ -44,9 +44,9 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
     // Last entered playlist that has not finished loading (crash, power loss, abort): prefill
     val pend = remember { PlaylistStore.pending(ctx) }
     val pendX = remember { pend?.let { LoadLogic.xtreamParts(it.url) } }
-    var xtream by remember { mutableStateOf(pendX != null || (pend == null && pendS == null)) }
     // Round 20: Stalker portal (portal address + MAC address)
     val pendS = remember { pend?.url?.let { StalkerLogic.parse(it) } }
+    var xtream by remember { mutableStateOf(pendX != null || (pend == null && pendS == null)) }
     var stalker by remember { mutableStateOf(pendS != null) }
     var portal by remember { mutableStateOf(pendS?.portal ?: "") }
     var mac by remember { mutableStateOf(pendS?.mac ?: "00:1A:79:") }
