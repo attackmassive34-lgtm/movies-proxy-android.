@@ -80,8 +80,8 @@ http://h/x
         assertEquals(0x7C8BA1, slate.fill)
         for (bg in Look.BGS) assertTrue(bg.name, ThemeMath.contrast(slate.fill, bg.bg) >= ThemeMath.MARK_MIN)
         assertTrue(ThemeMath.contrast(slate.highlight, 0xFFFFFF) >= 1.8)
-        // the default theme keeps colour 1 on every background, so its look does not change
-        for (bg in Look.BGS) assertEquals(Look.BRAND_GREEN, ThemeMath.markRgb(Look.ACCENTS[0].fill, Look.ACCENTS[0].highlight, bg.bg))
+        // the Movies Proxy accent mark must remain visible on every background.
+        for (bg in Look.BGS) assertTrue(bg.name, ThemeMath.contrast(ThemeMath.markRgb(Look.ACCENTS[0].fill, Look.ACCENTS[0].highlight, bg.bg), bg.bg) >= ThemeMath.MARK_MIN)
     }
 
     @Test fun farben_eigeneFarbeIstFuerJedenFarbtonLesbar() {
@@ -105,12 +105,12 @@ http://h/x
 
     @Test fun farben_firmenfarbenSindStandard() {
         assertEquals(Look.BRAND_GREEN, Look.ACCENTS[0].fill)
-        assertEquals(0x0B0F19, Look.BGS[0].bg)
-        // Neon green gets dark text, dark surfaces still get white
-        assertEquals(ThemeMath.INK, ThemeMath.onAccent(Look.BRAND_GREEN))
+        assertEquals(0x10070B, Look.BGS[0].bg)
+        // Movies Proxy burgundy uses white text; bright accents use dark text only when needed.
+        assertEquals(0xFFFFFF, ThemeMath.onAccent(Look.BRAND_GREEN))
         assertEquals(0xFFFFFF, ThemeMath.onAccent(0x7C5CFF))
-        assertTrue(ThemeMath.contrast(ThemeMath.onAccent(Look.BRAND_GREEN), Look.BRAND_GREEN) >= 7.0)
-        assertTrue(ThemeMath.contrast(Look.BRAND_GREEN, 0x0B0F19) >= 7.0)   // green as text on navy
+        assertTrue(ThemeMath.contrast(ThemeMath.onAccent(Look.BRAND_GREEN), Look.BRAND_GREEN) >= 4.5)
+        assertTrue(ThemeMath.contrast(Look.BRAND_GREEN_HI, Look.BRAND_NAVY) >= 4.5)
         for (rgb in Look.SWATCHES) assertTrue(ThemeMath.hexOf(rgb), ThemeMath.contrast(ThemeMath.onAccent(rgb), rgb) >= 3.0)
     }
 
