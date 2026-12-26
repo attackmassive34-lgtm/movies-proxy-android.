@@ -324,6 +324,7 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
         }
     } else
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        var advanced by remember { mutableStateOf(false) }
         // Movies Proxy: cinema backdrops from TMDB stay behind the sign-in card.
         WelcomeMovieSlides(Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.66f)))
