@@ -1,7 +1,7 @@
 # Movies Proxy
 
 <p align="center">
-  <img src="docs/brand/movies-proxy-banner.svg" alt="Logo oficial do Movies Proxy" width="100%">
+  <img src="docs/brand/movies-proxy-logo.webp" alt="Símbolo oficial do Movies Proxy enviado pelo criador" width="260">
 </p>
 
 <p align="center">
@@ -21,10 +21,10 @@ Esta adaptação está em andamento. Algumas telas e comportamentos ainda podem 
 
 ## Prévia da interface Movies Proxy
 
-As imagens abaixo são **mockups conceituais** criados para apresentar a direção visual da versão mobile: fundo escuro, detalhes vermelhos, navegação simples e foco em filmes e séries. Elas não são capturas de tela de uma versão já compilada do aplicativo.
+As imagens abaixo são uma **prévia conceitual** da versão mobile, com filmes conhecidos, cartazes, títulos em português e notas de exemplo. Elas não são capturas de tela de uma versão já compilada do aplicativo. As notas 7,0 são apenas ilustrativas e não representam avaliações oficiais.
 
 <p align="center">
-  <img src="docs/mockups/movies-proxy-mobile-preview.svg" alt="Quatro telas conceituais do Movies Proxy: início, filmes, séries e detalhes de um título" width="100%">
+  <img src="docs/mockups/movies-proxy-mobile-preview.svg" alt="Catálogo conceitual do Movies Proxy com cartazes de filmes, títulos em português e notas ilustrativas de 7,0" width="100%">
 </p>
 
 As telas finais serão substituídas por capturas reais conforme a interface for implementada e testada em um aparelho Android.
