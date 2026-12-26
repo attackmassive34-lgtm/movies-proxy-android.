@@ -21,7 +21,7 @@ class BgPreset(val name: String, val bg: Int, val surf: Int, val surf2: Int)
 object Look {
     /** Default design: Movies Proxy burgundy red with a vivid red highlight on a near-black wine background. */
     const val BRAND_GREEN = 0xA51D45
-    const val BRAND_GREEN_HI = 0xFF5578
+    const val BRAND_GREEN_HI = 0xFF8DA6
     const val BRAND_NAVY = 0x10070B
     /** Default: IPVIO green on navy (round 13e: the design colors were removed again). */
     const val DEFAULT_ACCENT = 0
