@@ -19,10 +19,10 @@ class BgPreset(val name: String, val bg: Int, val surf: Int, val surf2: Int)
  * so when switching the whole app changes immediately without any screen having to be adjusted.
  */
 object Look {
-    /** Default design: light green #4ADE80 (highlight #86EFAC) on navy #0B0F19. */
-    const val BRAND_GREEN = 0x4ADE80
-    const val BRAND_GREEN_HI = 0x86EFAC
-    const val BRAND_NAVY = 0x0B0F19
+    /** Default design: Movies Proxy burgundy red with a vivid red highlight on a near-black wine background. */
+    const val BRAND_GREEN = 0xA51D45
+    const val BRAND_GREEN_HI = 0xFF8DA6
+    const val BRAND_NAVY = 0x10070B
     /** Default: IPVIO green on navy (round 13e: the design colors were removed again). */
     const val DEFAULT_ACCENT = 0
     /**
@@ -34,7 +34,7 @@ object Look {
     const val LEGACY_BG = LookDefaultsLogic.LEGACY_BG
 
     val ACCENTS = listOf(
-        AccentPreset("IPVIO", BRAND_GREEN, BRAND_GREEN_HI),
+        AccentPreset("Movies Proxy", BRAND_GREEN, BRAND_GREEN_HI),
         AccentPreset("Violett & Türkis", 0x7C5CFF, 0x00D4C8),
         AccentPreset("Ozean", 0x2F6FE0, 0x5CD6FF),
         AccentPreset("Smaragd", 0x0A7F58, 0x4ADE80),
@@ -58,11 +58,11 @@ object Look {
     val CUSTOM get() = ACCENTS.size
 
     val BGS = listOf(
-        BgPreset("IPVIO Navy", BRAND_NAVY, 0x151B2A, 0x1F2739),
+        BgPreset("Movies Proxy Black", BRAND_NAVY, 0x211018, 0x321522),
         BgPreset("Mitternacht", 0x07080C, 0x12141C, 0x1B1E2A),
         BgPreset("OLED-Schwarz", 0x000000, 0x0B0C10, 0x15171E),
         BgPreset("Graphit", 0x121316, 0x1C1E24, 0x272A32),
-        BgPreset("Tiefblau", 0x070B14, 0x101828, 0x1A2540),
+        BgPreset("Movies Proxy", 0x10070B, 0x211018, 0x321522),
         // New (1.2): backgrounds of the ready-made designs. Only appended at the end so saved numbers stay the same.
         BgPreset("Vampir", 0x282A36, 0x343746, 0x44475A),
         BgPreset("Eisfach", 0x2E3440, 0x3B4252, 0x4C566A),
@@ -75,7 +75,7 @@ object Look {
     class ReadyDesign(val name: String, val accent: Int, val bg: Int)
 
     val DESIGNS = listOf(
-        ReadyDesign("Nachteule", 0, 0),
+        ReadyDesign("Movies Proxy", 0, 4),
         ReadyDesign("Vampir", 10, 5),
         ReadyDesign("Eisbär", 8, 6),
         ReadyDesign("Tiefsee", 2, 7),

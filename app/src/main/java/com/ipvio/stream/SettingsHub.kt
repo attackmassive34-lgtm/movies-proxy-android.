@@ -72,11 +72,11 @@ private val CATS = listOf(
     Cat(AIcon.Live, "Boomer Mode", "Ganz einfach: große Kacheln zum Auswählen"),
     Cat(AIcon.Sliders, "Startseite anpassen", "Reihen und Widgets wählen und ordnen"),
     Cat(AIcon.Live, "Sports Hub", "Sportarten, Wettbewerbe, Hinweise, Bereiche"),
-    Cat(AIcon.Info, "Über IPVIO Stream", "Version, Quellen, Updates"),
+    Cat(AIcon.Info, "Über Movies Proxy", "Version, Quellen, Updates"),
     // Resets every settings tab at once (each tab 0..8 has its own reset for just that tab)
     Cat(AIcon.Warning, "Alles zurücksetzen", "Alle Einstellungen auf Standard"),
     // Donate is the last tile of the overview (bottom right); pages added later get indices after it
-    Cat(AIcon.HeartFilled, "Spende", "Unterstütze IPVIO Stream"),
+    Cat(AIcon.HeartFilled, "Spende", "Unterstütze Movies Proxy"),
     // T-275d: IPVIO Discover (DiscoverSettingsPage.kt); "Discover" is a name and is not translated
     Cat(AIcon.Sparkle, "Discover", DiscoverSettingsLogic.TILE_SUB)
 )
@@ -677,7 +677,7 @@ private fun GeneralPage(ctx: Context) {
     SectionTitle("Start")
     ToggleRow(
         "Beim Einschalten des Geräts öffnen",
-        "IPVIO Stream startet automatisch, sobald der Fernseher oder die Box hochgefahren ist.",
+        "Movies Proxy startet automatisch, sobald der Fernseher oder die Box hochgefahren ist.",
         General.autoStart
     ) { on ->
         General.setAutoStart(ctx, on)
@@ -763,7 +763,7 @@ internal fun openOverlaySettings(ctx: Context) {
 /** Shows the result of the permission check so the "Prüfen" button gives visible feedback. */
 internal fun reportOverlayState(ctx: Context) {
     val msg = if (canStartFromBoot(ctx)) "Berechtigung erteilt. Der Autostart ist bereit."
-    else "Berechtigung fehlt noch. Bitte „Einstellung öffnen“ wählen und IPVIO Stream erlauben."
+    else "Berechtigung fehlt noch. Bitte „Einstellung öffnen“ wählen und Movies Proxy erlauben."
     AppToast.show(ctx, Lang.tr(msg), true)
 }
 
@@ -1151,7 +1151,7 @@ internal fun diagReportLines(ctx: Context): List<Pair<String, String>> {
 }
 
 /** T-212b: German keys of the style names and descriptions, by style id (see [StyleLogic.STYLES]). */
-private val STYLE_NAMES = listOf("IPVIO", "Minimal", "Modern dunkel")
+private val STYLE_NAMES = listOf("Movies Proxy", "Minimal", "Modern dunkel")
 private val STYLE_DESCRIPTIONS = listOf(
     "Der Standard: große Vorschau, Menü links, Tiefblau.",
     "Ruhig: klassische Startseite, stehendes Banner, ohne Trailer, Graphit.",
@@ -1184,7 +1184,7 @@ private fun DiagPage(ctx: Context) {
             val text = shown.joinToString("\n") { it.first + ": " + it.second }
             runCatching {
                 val cm = ctx.getSystemService(android.content.ClipboardManager::class.java)
-                cm?.setPrimaryClip(android.content.ClipData.newPlainText("IPVIO Diagnose", text))
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("Movies Proxy Diagnose", text))
             }
         }
         if (!serving) PillButton("Am Handy öffnen", light = true, icon = AIcon.Phone) { serving = server.start() }
@@ -2061,10 +2061,10 @@ private fun ApiKeysPhoneEntry(ctx: Context, onKeys: (Map<String, String>) -> Uni
 
 @Composable
 private fun AboutPage(ctx: Context) {
-    Text("IPVIO Stream · Version " + appVersion(ctx), color = Color.White, fontSize = 18.sp)
-    Hint("IPVIO Stream ist ein Player und liefert selbst keine Inhalte. Nutze nur Quellen, für die du eine Berechtigung hast.")
-    Hint("Dieses Produkt verwendet die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert. Wertungen: OMDb. Intro-Zeiten: TheIntroDB.")
-    Hint("IPVIO Stream ist freie Software unter der GNU General Public License v3 (GPL-3.0). Verwendete Bibliotheken: AndroidX/Jetpack Compose, Media3 (Apache 2.0), OkHttp, Coil (Apache 2.0), Jellyfin FFmpeg-Decoder (GPL-3.0), Schriften Outfit und Inter (SIL Open Font License).")
+    Text("Movies Proxy · Version " + appVersion(ctx), color = Color.White, fontSize = 18.sp)
+    Hint("Movies Proxy é um reprodutor e não fornece canais, filmes, séries ou playlists. Use apenas fontes para as quais você tenha autorização.")
+    Hint("Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB. As avaliações e os metadados são fornecidos pelas respectivas fontes.")
+    Hint("Movies Proxy é software livre sob a GNU General Public License v3 (GPL-3.0). Bibliotecas utilizadas: AndroidX/Jetpack Compose, Media3 (Apache 2.0), OkHttp, Coil (Apache 2.0), Jellyfin FFmpeg-Decoder (GPL-3.0), fontes Outfit e Inter (SIL Open Font License).")
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         PillButton("Systemeinstellungen der App") {
             runCatching {

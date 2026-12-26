@@ -39,7 +39,7 @@ android {
         versionCode = 24
         versionName = "1.5.8"
         // Name under the icon; the debug build overrides it (see buildTypes)
-        manifestPlaceholders["appLabel"] = "IPVIO Stream"
+        manifestPlaceholders["appLabel"] = "Movies Proxy"
 
         buildConfigField("String", "TMDB_KEY", "\"${secret("TMDB_KEY")}\"")
         buildConfigField("String", "OMDB_KEY", "\"${secret("OMDB_KEY")}\"")
@@ -63,7 +63,7 @@ android {
         // is not overwritten. Both apps can be installed side by side (own data, own name).
         debug {
             applicationIdSuffix = ".test"
-            manifestPlaceholders["appLabel"] = "IPVIO Stream"
+            manifestPlaceholders["appLabel"] = "Movies Proxy"
         }
         release {
             if (hasKeystore) signingConfig = signingConfigs.getByName("release")
@@ -87,7 +87,7 @@ android {
         create("bench") {
             initWith(getByName("release"))
             applicationIdSuffix = ".test"
-            manifestPlaceholders["appLabel"] = "IPVIO Stream"
+            manifestPlaceholders["appLabel"] = "Movies Proxy"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             optimization {

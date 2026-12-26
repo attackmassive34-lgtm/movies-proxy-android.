@@ -44,9 +44,9 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
     // Last entered playlist that has not finished loading (crash, power loss, abort): prefill
     val pend = remember { PlaylistStore.pending(ctx) }
     val pendX = remember { pend?.let { LoadLogic.xtreamParts(it.url) } }
-    var xtream by remember { mutableStateOf(pendX != null) }
     // Round 20: Stalker portal (portal address + MAC address)
     val pendS = remember { pend?.url?.let { StalkerLogic.parse(it) } }
+    var xtream by remember { mutableStateOf(pendX != null || (pend == null && pendS == null)) }
     var stalker by remember { mutableStateOf(pendS != null) }
     var portal by remember { mutableStateOf(pendS?.portal ?: "") }
     var mac by remember { mutableStateOf(pendS?.mac ?: "00:1A:79:") }
@@ -218,11 +218,12 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
                         Modifier.weight(1.3f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
+                        WelcomeMovieSlides(Modifier.fillMaxWidth().height(174.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             BrandMark(Modifier.size(44.dp))
-                            Text("IPVIO", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("MOVIES PROXY", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
                         }
-                        Text("Playlist hinzufügen", color = Color.White, fontSize = DS.TextSection, fontWeight = FontWeight.Bold)
+                        Text("Adicionar playlist", color = Color.White, fontSize = DS.TextSection, fontWeight = FontWeight.Bold)
                         ListButton("Manuell eingeben", Modifier.fillMaxWidth().focusRequester(hubFocus), primary = true) { park.park(); manual = true }
                         ListButton("Sicherung von anderem Gerät einspielen", Modifier.fillMaxWidth()) {
                             try { pickBackup.launch(arrayOf("*/*")) }
@@ -241,8 +242,8 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
                                 .padding(start = 14.dp, top = 6.dp, end = 10.dp, bottom = 6.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("Wichtig zu wissen", color = Accent2, fontSize = DS.TextHint, fontWeight = FontWeight.Bold)
-                            Text("IPVIO Stream ist nur ein Abspielgerät. Die App liefert selbst keine Sender, Filme, Serien und keine Playlist. Den Link oder die Zugangsdaten bekommst du von deinem IPTV-Anbieter oder aus deiner eigenen Quelle. Wir können dir keinen Link nennen.",
+                            Text("Importante", color = Accent2, fontSize = DS.TextHint, fontWeight = FontWeight.Bold)
+                            Text("O Movies Proxy é apenas um reprodutor. Ele não fornece canais, filmes, séries ou playlists. Use os dados de acesso fornecidos pelo seu serviço de IPTV.",
                                 color = Muted, fontSize = DS.TextHint, lineHeight = 21.sp)
                         }
                     }
@@ -291,7 +292,7 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
                                 Text("Seriennummer und Device IDs nur eintragen, wenn dein Anbieter sie verlangt (wie bei TiviMate oder STB Emu). Leer = die App erzeugt eigene Werte.", color = Muted, fontSize = DS.TextHint, lineHeight = 21.sp)
                                 ListButton("STB $stbModel", Modifier.fillMaxWidth(), chevron = false) { stbModel = StalkerModelLogic.next(stbModel) }
                             } else {
-                                ListButton(Lang.tr(if (nativeUa) "Kennung: IPVIO" else "Kennung: VLC"), Modifier.fillMaxWidth(), chevron = false) { nativeUa = !nativeUa }
+                                ListButton(if (nativeUa) "Identificação padrão" else "Identificação compatível", Modifier.fillMaxWidth(), chevron = false) { nativeUa = !nativeUa }
                             }
                             if (xtream && !stalker) {
                                 BackupFields(backups)
@@ -322,105 +323,79 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
             ) { phoneHelp = null }
         }
     } else
-    Row(
-        Modifier.fillMaxSize()
-            .background(Bg)
-            // T-119 (DESIGN.md 4.6): vignette (edges slightly darker) instead of a coloured glow
-            .background(Brush.radialGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.35f)), radius = 1400f))
-            .padding(horizontal = if (compact) 10.dp else 28.dp, vertical = if (compact) 6.dp else 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(if (compact) 0.dp else 28.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Left: the form
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        var advanced by remember { mutableStateOf(false) }
+        // Movies Proxy: cinema backdrops from TMDB stay behind the sign-in card.
+        WelcomeMovieSlides(Modifier.fillMaxSize())
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.66f)))
         Column(
-            // Padding in the scroll area: the focused button is enlarged and must not be cut off
-            Modifier.weight(1.1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(if (compact) 6.dp else 10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                BrandMark(Modifier.size(36.dp))
-                Text("IPVIO", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
-                Text("Playlist hinzufügen", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 14.dp))
-            }
-            // Many new users ask which link to enter: say clearly that the app brings no content of its own
             Column(
-                // T-119 (DESIGN.md 4.3): notice = accent stripe on the left, no surface or frame
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(DS.RadiusCard))
-                    .drawBehind { drawRect(AccentMark, size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height)) }
-                    .padding(start = 14.dp, top = 6.dp, end = 10.dp, bottom = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                Modifier.fillMaxWidth().widthIn(max = 560.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color(0xE910070B))
+                    .border(1.dp, Color.White.copy(alpha = 0.13f), RoundedCornerShape(24.dp))
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("Wichtig zu wissen", color = Accent2, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("IPVIO Stream ist nur ein Abspielgerät. Die App liefert selbst keine Sender, Filme, Serien und keine Playlist. Den Link oder die Zugangsdaten bekommst du von deinem IPTV-Anbieter oder aus deiner eigenen Quelle. Wir können dir keinen Link nennen.",
-                    color = Muted, fontSize = 15.sp, lineHeight = 16.sp)
-            }
-            // The padding sits inside the scrolling row: an enlarged (focused) button must not be cut off at its edge
-            FlowRow(Modifier.padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                FocusButton("M3U-Link", Modifier.focusRequester(startFocus), primary = !xtream && !stalker, compact = true) { xtream = false; stalker = false }
-                FocusButton("Xtream-Login", primary = xtream && !stalker, compact = true) { xtream = true; stalker = false }
-                FocusButton("Stalker-Portal", primary = stalker, compact = true) { stalker = true; xtream = false }
-            }
-            if (stalker) {
-                Field(portal, { portal = it }, "Portal-Adresse (z. B. http://portal.tld:8080/c/)")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(mac, { mac = it }, "MAC-Adresse", Modifier.weight(1f))
-                    Field(sn, { sn = it }, "Seriennummer (optional)", Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(devId, { devId = it }, "Device ID (optional)", Modifier.weight(1f))
-                    Field(devId2, { devId2 = it }, "Device ID 2 (optional)", Modifier.weight(1f))
-                }
-                Text("Seriennummer und Device IDs nur eintragen, wenn dein Anbieter sie verlangt (wie bei TiviMate oder STB Emu). Leer = die App erzeugt eigene Werte.", color = Muted, fontSize = 15.sp, lineHeight = 16.sp)
-            } else if (!xtream) {
-                Field(url, { url = it }, "http://…/playlist.m3u")
-                FlowRow(Modifier.padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FocusButton("Aus Zwischenablage einfügen", compact = true) {
-                        val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        cm.primaryClip?.getItemAt(0)?.text?.let { url = it.toString() }
-                    }
-                    // Round 20: M3U file from the device (USB stick, Downloads …); on devices without a file picker via the phone page
-                    FocusButton("Datei vom Gerät", compact = true) {
-                        try { pickFile.launch(arrayOf("*/*")) }
-                        catch (e: Exception) { PlaylistStore.error = "Auf diesem Gerät gibt es keine Dateiauswahl. Lade die Datei über die Handy-Seite rechts hoch." }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(com.ipvio.stream.R.drawable.movies_proxy_logo),
+                        contentDescription = "Movies Proxy",
+                        modifier = Modifier.size(54.dp)
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("MOVIES PROXY", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                        Text("Entre para assistir", color = Muted, fontSize = 14.sp)
                     }
                 }
-            } else {
-                Field(host, { host = it }, "Server (z. B. http://server.tld:8080)")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(user, { user = it }, "Benutzername", Modifier.weight(1f))
-                    Field(pass, { pass = it }, "Passwort", Modifier.weight(1f), password = !showPass)
+                Text("Conectar à sua IPTV", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FocusButton("Xtream Codes", Modifier.focusRequester(startFocus), primary = xtream && !stalker, compact = true) { xtream = true; stalker = false }
+                    FocusButton("Lista M3U", primary = !xtream && !stalker, compact = true) { xtream = false; stalker = false }
+                    FocusButton("Stalker", primary = stalker, compact = true) { stalker = true; xtream = false }
                 }
-                Row(Modifier.padding(horizontal = 8.dp, vertical = 5.dp)) {
-                    FocusButton(if (showPass) "Passwort verbergen" else "Passwort anzeigen", compact = true) { showPass = !showPass }
+                if (stalker) {
+                    Field(portal, { portal = it }, "Endereço do portal")
+                    Field(mac, { mac = it }, "Endereço MAC")
+                    Field(sn, { sn = it }, "Número de série (opcional)")
+                    Field(devId, { devId = it }, "Device ID (opcional)")
+                    Field(devId2, { devId2 = it }, "Device ID 2 (opcional)")
+                } else if (xtream) {
+                    Field(host, { host = it }, "URL do servidor")
+                    Field(user, { user = it }, "Usuário")
+                    Field(pass, { pass = it }, "Senha", password = !showPass, trailing = { EyeToggle(showPass) { showPass = !showPass } })
+                } else {
+                    Field(url, { url = it }, "URL da playlist M3U")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FocusButton("Colar link", compact = true) {
+                            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            cm.primaryClip?.getItemAt(0)?.text?.let { url = it.toString() }
+                        }
+                        FocusButton("Escolher arquivo", compact = true) {
+                            try { pickFile.launch(arrayOf("*/*")) }
+                            catch (e: Exception) { PlaylistStore.error = "Não foi possível abrir os arquivos neste dispositivo." }
+                        }
+                    }
                 }
-                BackupFields(backups)
-                Row(Modifier.padding(horizontal = 8.dp, vertical = 5.dp)) {
-                    FocusButton("+ Backup-Server", compact = true) { backups.add("") }
+                if (xtream && !stalker && advanced) {
+                    BackupFields(backups)
+                    FocusButton("+ Servidor reserva", compact = true) { backups.add("") }
                 }
-                Text(BACKUP_HINT, color = Muted, fontSize = 15.sp)
-            }
-            PlaylistStore.error?.let { Text(it, color = DS.Error, fontSize = 15.sp, lineHeight = 18.sp) }
-            FlowRow(Modifier.padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (!stalker) FocusButton(Lang.tr(if (nativeUa) "Kennung: IPVIO" else "Kennung: VLC"), compact = true) { nativeUa = !nativeUa }
-                if (stalker) FocusButton("STB $stbModel", compact = true) { stbModel = StalkerModelLogic.next(stbModel) }
-                FocusButton(if (PlaylistStore.loading) "Lade…" else "Hinzufügen", primary = true, compact = true) { startLoad(false) }
-                if (tooBig && !PlaylistStore.loading) FocusButton("Sprachen wählen", primary = true, compact = true) { startLoad(true) }
-                if (canCancel) FocusButton("Abbrechen", compact = true) { PlaylistStore.clearPending(ctx); onDone() }
-                // Nothing to add yet (first start): demo mode with sample entries and neutral placeholders, so the UI can be explored.
-                // Settings then offer "Playlist hinzufügen" to leave it.
-                else FocusButton("Weiter ohne Playlist", compact = true) { PlaylistStore.clearPending(ctx); PlaylistStore.error = null; DemoMode.enter(); onDone() }
-            }
-            // Second device? Take everything over in one step
-            Text("Schon ein anderes Gerät mit IPVIO Stream? Spiele die Sicherung ein: Playlists, Zugangsdaten, Verlauf, Favoriten und Einstellungen sind danach sofort da.", color = Muted, fontSize = 15.sp, lineHeight = 16.sp)
-            Row(Modifier.padding(horizontal = 8.dp, vertical = 5.dp)) {
-                FocusButton("Sicherung von anderem Gerät einspielen", compact = true) {
-                    try { pickBackup.launch(arrayOf("*/*")) }
-                    catch (e: Exception) { PlaylistStore.error = "Auf diesem Gerät gibt es keine Dateiauswahl. Spiele die Sicherung über die Handy-Seite rechts ein." }
+                PlaylistStore.error?.let { Text(it, color = DS.Error, fontSize = 14.sp, lineHeight = 18.sp) }
+                FocusButton(if (PlaylistStore.loading) "Conectando…" else "Entrar", primary = true, compact = true) { startLoad(false) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FocusButton(if (advanced) "Menos opções" else "Opções avançadas", compact = true) { advanced = !advanced }
+                    if (canCancel) FocusButton("Voltar", compact = true) { PlaylistStore.clearPending(ctx); onDone() }
+                    else FocusButton("Continuar sem conectar", compact = true) { PlaylistStore.clearPending(ctx); PlaylistStore.error = null; DemoMode.enter(); onDone() }
                 }
+                if (!stalker && !xtream) Text("Você também pode carregar uma playlist M3U diretamente do aparelho.", color = Muted, fontSize = 13.sp)
+                if (!compact) PhoneCard(Modifier.fillMaxWidth().heightIn(max = 280.dp), if (serving && ip != null) "http://" + ip + ":" + receiver.port else null, receiver.code)
             }
         }
-        // Right: instructions for input on the phone
-        if (!compact) PhoneCard(Modifier.weight(1f), if (serving && ip != null) "http://" + ip + ":" + receiver.port else null, receiver.code)
     }
     }
 }
