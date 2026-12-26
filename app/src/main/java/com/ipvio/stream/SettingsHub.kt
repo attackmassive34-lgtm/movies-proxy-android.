@@ -72,11 +72,11 @@ private val CATS = listOf(
     Cat(AIcon.Live, "Boomer Mode", "Ganz einfach: große Kacheln zum Auswählen"),
     Cat(AIcon.Sliders, "Startseite anpassen", "Reihen und Widgets wählen und ordnen"),
     Cat(AIcon.Live, "Sports Hub", "Sportarten, Wettbewerbe, Hinweise, Bereiche"),
-    Cat(AIcon.Info, "Über IPVIO Stream", "Version, Quellen, Updates"),
+    Cat(AIcon.Info, "Über Movies Proxy", "Version, Quellen, Updates"),
     // Resets every settings tab at once (each tab 0..8 has its own reset for just that tab)
     Cat(AIcon.Warning, "Alles zurücksetzen", "Alle Einstellungen auf Standard"),
     // Donate is the last tile of the overview (bottom right); pages added later get indices after it
-    Cat(AIcon.HeartFilled, "Spende", "Unterstütze IPVIO Stream"),
+    Cat(AIcon.HeartFilled, "Spende", "Unterstütze Movies Proxy"),
     // T-275d: IPVIO Discover (DiscoverSettingsPage.kt); "Discover" is a name and is not translated
     Cat(AIcon.Sparkle, "Discover", DiscoverSettingsLogic.TILE_SUB)
 )
