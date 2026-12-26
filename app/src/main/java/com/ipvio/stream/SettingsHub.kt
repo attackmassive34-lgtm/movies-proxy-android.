@@ -2062,9 +2062,9 @@ private fun ApiKeysPhoneEntry(ctx: Context, onKeys: (Map<String, String>) -> Uni
 @Composable
 private fun AboutPage(ctx: Context) {
     Text("Movies Proxy · Version " + appVersion(ctx), color = Color.White, fontSize = 18.sp)
-    Hint("Movies Proxy é um reprodutor e não fornece conteúdo. Use apenas fontes para as quais você tenha autorização. Nutze nur Quellen, für die du eine Berechtigung hast.")
-    Hint("Dieses Produkt verwendet die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert. Wertungen: OMDb. Intro-Zeiten: TheIntroDB.")
-    Hint("Movies Proxy é software livre sob a GNU General Public License v3 (GPL-3.0). Verwendete Bibliotheken: AndroidX/Jetpack Compose, Media3 (Apache 2.0), OkHttp, Coil (Apache 2.0), Jellyfin FFmpeg-Decoder (GPL-3.0), Schriften Outfit und Inter (SIL Open Font License).")
+    Hint("Movies Proxy é um reprodutor e não fornece canais, filmes, séries ou playlists. Use apenas fontes para as quais você tenha autorização.")
+    Hint("Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB. As avaliações e os metadados são fornecidos pelas respectivas fontes.")
+    Hint("Movies Proxy é software livre sob a GNU General Public License v3 (GPL-3.0). Bibliotecas utilizadas: AndroidX/Jetpack Compose, Media3 (Apache 2.0), OkHttp, Coil (Apache 2.0), Jellyfin FFmpeg-Decoder (GPL-3.0), fontes Outfit e Inter (SIL Open Font License).")
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         PillButton("Systemeinstellungen der App") {
             runCatching {
