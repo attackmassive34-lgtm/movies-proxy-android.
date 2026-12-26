@@ -14,12 +14,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * Phone and tablet (round 20). The UI is built for the TV (landscape). On the phone it is therefore
- * landscape by default (rotates with the device between both landscape positions); can be switched off under Settings > General.
+ * Phone and tablet (round 20). The original UI was built for TV. Movies Proxy starts phones in portrait by default; landscape can be enabled under Settings > General.
  */
 object MobilePrefs {
     private const val PREFS = "ipvio_mobile"
-    var landscape by mutableStateOf(true)
+    var landscape by mutableStateOf(false)
         private set
 
     /** Phone/tablet instead of TV (no Leanback, touch present). */
@@ -31,9 +30,9 @@ object MobilePrefs {
     }
 
     fun apply(a: Activity) {
-        landscape = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("landscape", true)
+        landscape = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("landscape", false)
         if (!isMobile(a)) return
-        a.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        a.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
     }
 
     /**
