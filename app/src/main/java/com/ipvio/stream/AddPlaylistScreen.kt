@@ -218,6 +218,7 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
                         Modifier.weight(1.3f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
+                        WelcomeMovieSlides(Modifier.fillMaxWidth().height(174.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             BrandMark(Modifier.size(44.dp))
                             Text("MOVIES PROXY", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
@@ -337,6 +338,7 @@ fun AddPlaylistScreen(onDone: () -> Unit) {
             Modifier.weight(1.1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(if (compact) 6.dp else 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            WelcomeMovieSlides(Modifier.fillMaxWidth().height(if (compact) 168.dp else 210.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BrandMark(Modifier.size(36.dp))
                 Text("MOVIES PROXY", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
